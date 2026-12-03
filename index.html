@@ -119,6 +119,9 @@ body {
 			throw new Error('링크가 맞지 않아요. 받은 전체 링크로 열어 주세요.');
 		}
 		try { localStorage.setItem('lnKey', key); } catch (e) { /* The link still works next time. */ }
+		// Asks the browser to keep this site's saves (the room lives only here) when it clears storage it thinks is
+		// unused. The browser may say no; nothing waits for it.
+		try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) { /* Kept as before. */ }
 		return plain;
 	}
 	window.fetch = function (input, init) {
@@ -146,7 +149,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":16416356,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":16431336,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
